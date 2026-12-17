@@ -1,0 +1,18 @@
+শুধু ৩টি মান লাগবে
+  BOT_TOKEN       (@BotFather থেকে)
+  ADMIN_ID        (আপনার Telegram সংখ্যা আইডি)
+  GEMINI_API_KEY  (aistudio.google.com থেকে)
+
+Render-এ: Environment-এ Key ঘরে নাম, Value ঘরে মান দিন, তারপর Deploy।
+Windows: start.bat চালান, খোলা .env ফাইলে ৩টি মান বসিয়ে সেভ করে আবার চালান।
+VPS/Docker: .env.example কপি করে .env নাম দিন, ৩টি মান দিন, docker compose up -d --build
+
+চালু হলে
+  ১) বটে /start দিন।
+  ২) বটকে চ্যানেল ও গ্রুপে অ্যাডমিন করুন, গ্রুপে /setgroup লিখুন।
+  ৩) বাকি সব: /settings
+
+সাবধান
+  - আগের বট চালু থাকলে: BOT_TOKEN বা PRESET_PASSWORD_KEY বদলালে পুরনো ZIP পাসওয়ার্ড খুলবে না।
+  - Render-এর ফ্রি প্ল্যানে রিস্টার্ট/ডিপ্লয়ে ডেটা মুছে যেতে পারে। নিয়মিত ব্যাকআপ রাখুন
+    (/settings > রিপোর্ট ও ডেটা > ব্যাকআপ)।

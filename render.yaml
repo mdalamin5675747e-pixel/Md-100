@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: alamin-telegram-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    healthCheckPath: /health
+    # ডেটা স্থায়ী রাখতে paid plan নিয়ে নিচের অংশ চালু করুন এবং DB_PATH=/data/bot.db দিন:
+    # disk:
+    #   name: botdata
+    #   mountPath: /data
+    #   sizeGB: 1
+    envVars:
+      # শুধু এই ৩টি আপনাকে দিতে হবে
+      - key: BOT_TOKEN
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ADMIN_ID
+        sync: false
+      # নিচেরটি আগে থেকেই পূরণ করা
+      - key: PYTHON_VERSION
+        value: "3.12.7"
